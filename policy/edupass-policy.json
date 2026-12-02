@@ -1,5 +1,5 @@
 {
-  "version": "2026-11-28",
+  "version": "2026-12-01",
   "source": "에듀링커 생태계 공개 정책의 유일한 정본(SSOT). 판매자 정산 비율 등 내부 조건은 여기에 두지 않는다(클라이언트 번들로 나간다). 다른 저장소는 수동 복사하지 않고 tools/policy/propagate.mjs 로 생성·전파된 사본을 두며 tools/policy/check.mjs(fail-closed 검사)로 일치 여부를 강제한다.",
   "pro": {
     "monthlyKRW": 9900,
@@ -153,7 +153,16 @@
     "teacherVerification": false,
     "teacherLockDays": 7,
     "teacherDualEmploymentNotice": true,
-    "note": "모든 회원 누적 100,000P 도달 시 정산 신청 가능, 교사 인증 없음, 교사 등록 회원만 겸직허가 서류 안내 및 7일 정산 락 적용"
+    "note": "모든 회원 누적 100,000P 도달 시 정산 신청 가능, 교사 인증 없음, 교사 등록 회원만 겸직허가 서류 안내 및 7일 정산 락 적용",
+    "withholding": {
+      "otherIncomeRatePercent": 8.8,
+      "businessDeclaredRatePercent": 3.3,
+      "default": "otherIncome",
+      "businessDeclaredRequires": "본인 선언 + 세무사 확인",
+      "note": "모든 창작자 기본은 기타소득, 사업자로 직접 선언한 창작자만 사업소득"
+    },
+    "transferTargetBusinessDays": 5,
+    "sellerStatus": "selfDeclared"
   },
   "chatbot": {
     "knowledgeChatbot": "unlimited",
@@ -179,5 +188,22 @@
     "annualKRW": 120000,
     "vatIncluded": true,
     "note": "클라우드 스쿨 프로플러스(단독) — cloud-school internal/core/pricing.go PlanProPlus 와 같은 값. 2026-11-28 정본으로 옮김(값 변경 없음)."
+  },
+  "listing": {
+    "creatorPriceCap": null,
+    "highPriceThreshold": 10000,
+    "highPriceRequires": [
+      "preview",
+      "composition",
+      "review"
+    ],
+    "sellerOfRecord": "platform",
+    "note": "가격 상한 없음(2026-12-01). 1만 원 초과는 미리보기·구성 명세·검수"
+  },
+  "review": {
+    "maxDays": 5,
+    "ackRequiredAtUpload": true,
+    "ackVersion": "v1",
+    "note": "자료 검증에는 최대 5일이 걸릴 수 있다. 등록 때 확인을 받는다"
   }
 }
